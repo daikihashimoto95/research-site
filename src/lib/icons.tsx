@@ -21,7 +21,7 @@ import {
   TbBuilding,
   TbSchool
 } from 'react-icons/tb'
-import { SiOrcid } from 'react-icons/si'
+import { SiGooglescholar, SiOrcid } from 'react-icons/si'
 import { FaTwitter } from 'react-icons/fa'
 
 const iconMap: { [key: string]: React.ComponentType<{ className?: string }> } = {
@@ -45,11 +45,12 @@ const iconMap: { [key: string]: React.ComponentType<{ className?: string }> } = 
   ':x:': TbBrandX,
   ':linkedin:': TbBrandLinkedin,
   ':orcid:': SiOrcid,
+  ':google-scholar:': SiGooglescholar,
   ':building:': TbBuilding,
   ':school:': TbSchool,
 }
 
-export function ContactIcon({ name }: { name: 'email' | 'orcid' | 'github' | 'twitter' }) {
+export function ContactIcon({ name }: { name: 'email' | 'orcid' | 'google-scholar' | 'github' | 'twitter' }) {
   const Icon = iconMap[`:${name}:`]
 
   return (
