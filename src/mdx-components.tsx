@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types'
+import type { ComponentProps } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
@@ -17,6 +18,18 @@ function slugify(text: string): string {
     .replace(/[^\w\-]+/g, '')
     .replace(/\-\-+/g, '-')
     .replace(/^-|-$/g, '')
+}
+
+function OrderedList({ children, reversed }: ComponentProps<'ol'>) {
+  return (
+    <ol reversed={reversed} className="my-6 ml-6 list-decimal [&>li]:mt-2">
+      {children}
+    </ol>
+  )
+}
+
+export const reversedListComponents: MDXComponents = {
+  ol: ({ children }) => <OrderedList reversed>{children}</OrderedList>,
 }
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
@@ -54,11 +67,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {children}
       </ul>
     ),
-    ol: ({ children }) => (
-      <ol className="my-6 ml-6 list-decimal [&>li]:mt-2">
-        {children}
-      </ol>
-    ),
+    ol: OrderedList,
     li: ({ children }) => (
       <li>
         {processChildren(children)}

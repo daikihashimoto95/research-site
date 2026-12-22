@@ -62,7 +62,7 @@ src/
     └── pages/          # 全てのページ（About、Research、Papers、Talksなど）
         ├── about.mdx
         ├── research.mdx
-        ├── papers.mdx  # 全論文を1つのファイルにまとめる
+        ├── publications.mdx  # 全論文を1つのファイルにまとめる
         └── talks.mdx   # 全トークを1つのファイルにまとめる
 ```
 
@@ -93,30 +93,30 @@ date: "2025-12-19"
 
 #### 2. 論文一覧を編集する
 
-`src/content/pages/papers.mdx` を直接編集します（全論文を1つのファイルにまとめます）。
+`src/content/pages/publications.mdx` に新しい論文から順に記載します。新しい論文はリストの先頭に追加し、各項目は Markdown の `1.` で始めます。
+
+掲載順はファイルに書いた順です。論文ページでは表示時に件数から降順で番号が付くため、既存の項目の番号を編集する必要はありません。
 
 ```mdx
 ---
-title: "Publications"
+title: "出版&nbsp;&nbsp;&nbsp;Publications"
 date: "2025-12-19"
 ---
 
-## Papers
+## 論文&nbsp;&nbsp;&nbsp;Papers
 
-- **論文タイトル1**  
-  著者名1, 著者名2, ...  
-  *会議名 または 雑誌名* (年)  
-  Status: In prep / Submitted / Published / Preprint  
-  論文の簡単な説明
-  {/* [arXiv](https://arxiv.org/abs/xxxx.xxxxx) | [PDF](/files/paper.pdf) */}
+1. **新しい論文のタイトル**\
+   著者名\
+   Status: Preprint (2026)\
+   [[arXiv](https://arxiv.org/abs/xxxx.xxxxx)]
 
-- **論文タイトル2**  
-  著者名...  
-  *venue* (year)  
-  説明...
+1. **以前の論文のタイトル**\
+   著者名\
+   Status: Published in 雑誌名 (2025)\
+   [[Journal](https://doi.org/xx.xxxx/xxxxx)]
 ```
 
-アクセスURL: `/papers`
+開発サーバーを起動すると、`http://localhost:3000/research-site/publications` で表示を確認できます。
 
 #### 3. トーク一覧を編集する
 
@@ -261,49 +261,22 @@ MDXではshadcn/uiのコンポーネントも使用できます。
 2. 開発サーバーを再起動: `npm run dev`
 3. ブラウザでアクセス
 
-### 例: Papers一覧の編集
-
-`src/content/pages/papers.mdx`:
-```mdx
----
-title: "Publications"
-date: "2025-12-19"
----
-
-## Papers
-
-- **Asymptotic quantum many-body scars in SU(N) Hubbard models**  
-  D. Hashimoto, A. Collaborator  
-  *Physical Review B* (2025)  
-  Status: Published  
-  量子多体傷の研究について
-  [arXiv](https://arxiv.org/abs/2501.12345) | [Journal](https://doi.org/10.1103/PhysRevB)
-
-- **Another research paper**  
-  D. Hashimoto, et al.  
-  *in preparation* (2026)  
-  Status: In prep  
-  進行中の研究...
-```
-
-アクセス: `http://localhost:3000/papers`
-
 ## 使い方まとめ
 
 1. **新しいページを追加**: `src/content/pages/新しいページ.mdx` を作成
-2. **論文を追加**: `src/content/pages/papers.mdx` を編集して項目を追加
+2. **論文を追加**するには、`src/content/pages/publications.mdx` のリストの先頭に `1.` で項目を追加
 3. **トークを追加**: `src/content/pages/talks.mdx` を編集して項目を追加
 4. **CVを編集**: `src/content/pages/cv.mdx` に学歴を追記。職歴・外部資金・受賞は必要になった時点で見出しとリストを追加
 5. **フロントマター**: ファイルの先頭に `---` で囲んだメタデータを記述
 6. **アクセス**:
    - 一般ページ: `/page/ファイル名`
-   - 論文一覧: `/papers`
+   - 論文一覧は `/publications`
    - トーク一覧: `/talks`
    - 経歴: `/cv`
 
 ### 論文・トークの管理
 
-- **論文**: `src/content/pages/papers.mdx` を1つのファイルとして管理
+- **論文**は `src/content/pages/publications.mdx` で管理
 - **トーク**: `src/content/pages/talks.mdx` を1つのファイルとして管理
 - 各項目はマークダウンのリスト形式で記述
 - リンクはMDXコメント `{/* */}` でコメントアウト可能
